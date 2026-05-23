@@ -36,8 +36,8 @@ export default function Navbar() {
           <img
             src={logoSrc}
             alt="City of Tagbilaran Official Seal"
-            width={52}
-            height={52}
+            width={36}
+            height={36}
             className="rounded-full object-contain transition-transform duration-300 group-hover:scale-105 drop-shadow-md"
             style={{ willChange: "transform" }}
           />
