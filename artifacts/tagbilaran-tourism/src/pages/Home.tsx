@@ -4,13 +4,17 @@ import HeroSection from "@/components/home/HeroSection";
 import BentoGrid from "@/components/home/BentoGrid";
 import ExploreSection from "@/components/home/ExploreSection";
 
-export default function Home() {
+interface HomeProps {
+  hideNavLogo?: boolean;
+}
+
+export default function Home({ hideNavLogo = false }: HomeProps) {
   return (
     <div className="min-h-[100dvh] w-full flex flex-col bg-background selection:bg-primary/20">
-      <Navbar />
+      <Navbar hideNavLogo={hideNavLogo} />
       <main className="flex-1">
         <HeroSection />
-        
+
         <section className="py-24 px-6 md:px-12 max-w-7xl mx-auto w-full">
           <BentoGrid />
         </section>

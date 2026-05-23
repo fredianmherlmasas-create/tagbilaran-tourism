@@ -2,7 +2,11 @@ import { useState, useEffect, useRef } from "react";
 import { Link, useLocation } from "wouter";
 import logoSrc from "@assets/TagbilaranLogo_1779549954361.webp";
 
-export default function Navbar() {
+interface NavbarProps {
+  hideNavLogo?: boolean;
+}
+
+export default function Navbar({ hideNavLogo = false }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [location] = useLocation();
 
@@ -31,15 +35,19 @@ export default function Navbar() {
       style={{ willChange: "transform", transform: "translateZ(0)" }}
     >
       <div className="max-w-7xl mx-auto px-6 h-14 flex items-center justify-between">
-        {/* Logo */}
+        {/* Logo — hidden during intro animation so the animated logo isn't duplicated */}
         <Link href="/" className="flex items-center group" data-testid="nav-logo">
           <img
             src={logoSrc}
             alt="City of Tagbilaran Official Seal"
             width={36}
             height={36}
-            className="rounded-full object-contain transition-transform duration-300 group-hover:scale-105 drop-shadow-md"
-            style={{ willChange: "transform" }}
+            className="rounded-full object-contain transition-all duration-300 group-hover:scale-105 drop-shadow-md"
+            style={{
+              willChange: "transform, opacity",
+              opacity: hideNavLogo ? 0 : 1,
+              pointerEvents: hideNavLogo ? "none" : "auto",
+            }}
           />
         </Link>
 
