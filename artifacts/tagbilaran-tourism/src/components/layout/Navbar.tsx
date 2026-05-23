@@ -30,7 +30,7 @@ export default function Navbar() {
       }`}
       style={{ willChange: "transform", transform: "translateZ(0)" }}
     >
-      <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+      <div className="max-w-7xl mx-auto px-6 h-14 flex items-center justify-between">
         {/* Logo */}
         <Link href="/" className="flex items-center group" data-testid="nav-logo">
           <img
