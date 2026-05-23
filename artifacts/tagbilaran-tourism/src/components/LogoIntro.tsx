@@ -6,86 +6,110 @@ interface LogoIntroProps {
   onComplete: () => void;
 }
 
+interface TargetRect {
+  top: number;
+  left: number;
+  width: number;
+  height: number;
+}
+
 export default function LogoIntro({ onComplete }: LogoIntroProps) {
   const [phase, setPhase] = useState<"center" | "fly" | "done">("center");
-  const logoRef = useRef<HTMLImageElement>(null);
+  const [target, setTarget] = useState<TargetRect | null>(null);
 
-  // After a brief hold in center, trigger the fly-to-corner phase
   useEffect(() => {
-    const t = setTimeout(() => setPhase("fly"), 900);
+    const t = setTimeout(() => {
+      // Measure the exact position of the navbar logo element
+      const navLogo = document.querySelector<HTMLElement>('[data-testid="nav-logo"]');
+      if (navLogo) {
+        const img = navLogo.querySelector("img");
+        const el = img ?? navLogo;
+        const rect = el.getBoundingClientRect();
+        setTarget({ top: rect.top, left: rect.left, width: rect.width, height: rect.height });
+      } else {
+        // fallback: top-left corner estimate
+        setTarget({ top: 10, left: 24, width: 36, height: 36 });
+      }
+      setPhase("fly");
+    }, 900);
     return () => clearTimeout(t);
   }, []);
 
   function handleFlyComplete() {
     setPhase("done");
-    // Small delay so the navbar logo is visible before overlay disappears
-    setTimeout(onComplete, 120);
+    setTimeout(onComplete, 100);
   }
+
+  // Center position of the viewport
+  const centerX = typeof window !== "undefined" ? window.innerWidth / 2 : 640;
+  const centerY = typeof window !== "undefined" ? window.innerHeight / 2 : 400;
+  const bigSize = 120;
 
   return (
     <AnimatePresence>
       {phase !== "done" && (
         <motion.div
           key="intro-overlay"
-          className="fixed inset-0 z-[100] flex items-center justify-center pointer-events-none"
+          className="fixed inset-0 z-[100] pointer-events-none"
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.25 }}
+          transition={{ duration: 0.2 }}
         >
-          {/* Dark overlay that fades out as logo flies away */}
+          {/* Dark backdrop — fades out as the logo flies away */}
           <motion.div
             className="absolute inset-0 bg-black"
-            animate={{ opacity: phase === "fly" ? 0 : 0.85 }}
-            transition={{ duration: 1.2, ease: "easeInOut" }}
+            animate={{ opacity: phase === "fly" ? 0 : 0.88 }}
+            transition={{ duration: 1.0, ease: "easeInOut" }}
           />
 
-          {/* The logo */}
+          {/* Logo: centered entrance */}
           {phase === "center" && (
             <motion.img
-              ref={logoRef}
               src={logoSrc}
               alt="City of Tagbilaran"
-              initial={{ opacity: 0, scale: 0.6, rotate: -30 }}
+              initial={{ opacity: 0, scale: 0.5, rotate: -20 }}
               animate={{ opacity: 1, scale: 1, rotate: 0 }}
               transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-              className="relative z-10 w-32 h-32 rounded-full drop-shadow-2xl"
-              style={{ willChange: "transform, opacity" }}
+              className="absolute rounded-full drop-shadow-2xl"
+              style={{
+                width: bigSize,
+                height: bigSize,
+                top: centerY - bigSize / 2,
+                left: centerX - bigSize / 2,
+                willChange: "transform, opacity",
+              }}
             />
           )}
 
-          {phase === "fly" && (
+          {/* Logo: fly to exact navbar position */}
+          {phase === "fly" && target && (
             <motion.img
               src={logoSrc}
               alt="City of Tagbilaran"
               initial={{
-                position: "fixed",
-                width: 128,
-                height: 128,
-                top: "50%",
-                left: "50%",
-                x: "-50%",
-                y: "-50%",
+                width: bigSize,
+                height: bigSize,
+                top: centerY - bigSize / 2,
+                left: centerX - bigSize / 2,
                 rotate: 0,
                 opacity: 1,
               }}
               animate={{
-                top: 9,
-                left: 24,
-                x: 0,
-                y: 0,
-                width: 36,
-                height: 36,
+                width: target.width,
+                height: target.height,
+                top: target.top,
+                left: target.left,
                 rotate: 720,
                 opacity: 1,
               }}
               transition={{
-                duration: 1.1,
+                duration: 1.05,
                 ease: [0.4, 0, 0.2, 1],
-                rotate: { duration: 1.1, ease: "easeInOut" },
+                rotate: { duration: 1.05, ease: "easeInOut" },
               }}
               onAnimationComplete={handleFlyComplete}
-              className="rounded-full drop-shadow-lg"
-              style={{ willChange: "transform, opacity", position: "fixed" }}
+              className="absolute rounded-full drop-shadow-lg"
+              style={{ willChange: "transform, opacity, width, height, top, left" }}
             />
           )}
         </motion.div>
