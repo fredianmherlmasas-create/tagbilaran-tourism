@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Tagbilaran City Tourism"
+version = "1.0.0"
+id = "artifacts/tagbilaran-tourism"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 23282
+
+[services.development]
+run = "pnpm --filter @workspace/tagbilaran-tourism run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/tagbilaran-tourism", "run", "build" ]
+publicDir = "artifacts/tagbilaran-tourism/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "23282"
+BASE_PATH = "/"
