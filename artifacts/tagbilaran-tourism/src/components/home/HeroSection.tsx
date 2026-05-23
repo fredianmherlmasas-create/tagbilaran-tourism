@@ -12,11 +12,6 @@ const wordVariants = {
   }),
 };
 
-const stats = [
-  { label: "UNESCO Creative City", value: "Music Bid" },
-  { label: "Barangays", value: "117" },
-  { label: "City Established", value: "1742" },
-];
 
 export default function HeroSection() {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -191,25 +186,6 @@ export default function HeroSection() {
           </button>
         </motion.div>
 
-        {/* Stats chips */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1.15, duration: 0.5 }}
-          className="flex flex-wrap justify-center gap-3"
-          data-testid="hero-stats"
-        >
-          {stats.map((stat) => (
-            <div
-              key={stat.label}
-              className="flex items-center gap-3 px-5 py-2.5 rounded-full border border-white/15 bg-white/8 backdrop-blur-md"
-            >
-              <span className="text-white/50 text-xs font-medium tracking-wide">{stat.label}</span>
-              <span className="w-px h-3 bg-white/20" />
-              <span className="text-white font-semibold text-xs">{stat.value}</span>
-            </div>
-          ))}
-        </motion.div>
       </div>
 
       {/* Scroll indicator */}
