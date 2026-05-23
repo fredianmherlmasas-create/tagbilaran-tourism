@@ -21,6 +21,7 @@ export default function HeroSection() {
     const video = videoRef.current;
     if (!video) return;
     video.muted = true;
+    video.volume = 0.25;
     video.play().catch(() => {});
   }, []);
 
@@ -29,6 +30,7 @@ export default function HeroSection() {
     if (!video) return;
     const next = !muted;
     video.muted = next;
+    video.volume = 0.25;
     setMuted(next);
     if (!next) video.play().catch(() => {});
   }
