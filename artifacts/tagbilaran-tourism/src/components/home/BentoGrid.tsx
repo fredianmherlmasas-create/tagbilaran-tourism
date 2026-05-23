@@ -27,7 +27,7 @@ export default function BentoGrid() {
         <span className="text-[10px] uppercase tracking-widest font-semibold text-muted-foreground">
           City Dashboard
         </span>
-        <h2 className="mt-2 font-sans font-bold text-3xl md:text-4xl text-foreground leading-tight">
+        <h2 className="mt-2 font-serif font-bold text-3xl md:text-4xl text-foreground leading-tight">
           A City Alive With
           <span className="text-primary"> Purpose</span>
         </h2>

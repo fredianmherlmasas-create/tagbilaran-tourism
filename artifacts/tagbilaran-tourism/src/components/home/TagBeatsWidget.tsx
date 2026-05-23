@@ -17,7 +17,7 @@ export default function TagBeatsWidget() {
         TagBeats
       </span>
 
-      <h3 className="font-sans font-bold text-white text-base leading-tight">
+      <h3 className="font-serif font-bold text-white text-base leading-tight">
         Music of<br />Tagbilaran
       </h3>
 

@@ -47,7 +47,7 @@ export default function CreativeCityWidget() {
           </motion.div>
         </div>
         <div>
-          <h3 className="font-sans font-bold text-xl text-foreground leading-tight">
+          <h3 className="font-serif font-bold text-xl text-foreground leading-tight">
             UNESCO Music Bid
           </h3>
           <p className="text-xs text-muted-foreground mt-0.5">Creative Cities Network</p>

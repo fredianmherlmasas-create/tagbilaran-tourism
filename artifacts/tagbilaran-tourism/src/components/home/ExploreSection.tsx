@@ -54,7 +54,7 @@ export default function ExploreSection() {
         </span>
         <div className="mt-2 flex items-end justify-between gap-4">
           <div>
-            <h2 className="font-sans font-bold text-3xl md:text-4xl text-foreground leading-tight">
+            <h2 className="font-serif font-bold text-3xl md:text-4xl text-foreground leading-tight">
               Discover Tagbilaran
               <span className="block mt-1 w-16 h-1 rounded-full bg-primary" />
             </h2>
@@ -140,7 +140,7 @@ export default function ExploreSection() {
 
             {/* Content */}
             <div className="absolute bottom-0 left-0 right-0 p-5">
-              <h3 className="font-sans font-bold text-white text-lg leading-tight mb-1">
+              <h3 className="font-serif font-bold text-white text-lg leading-tight mb-1">
                 {dest.name}
               </h3>
               <p className="text-white/60 text-xs leading-relaxed">{dest.description}</p>

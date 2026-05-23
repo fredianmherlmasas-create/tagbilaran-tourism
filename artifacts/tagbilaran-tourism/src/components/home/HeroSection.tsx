@@ -100,7 +100,7 @@ export default function HeroSection() {
                 variants={wordVariants}
                 initial="hidden"
                 animate="visible"
-                className="text-[min(14vw,9rem)] font-sans font-extrabold text-white leading-none tracking-tighter drop-shadow-lg"
+                className="text-[min(14vw,9rem)] font-serif font-bold text-white leading-none tracking-tight drop-shadow-lg"
                 style={{ willChange: "transform, opacity" }}
               >
                 {char}
@@ -118,7 +118,7 @@ export default function HeroSection() {
                 variants={wordVariants}
                 initial="hidden"
                 animate="visible"
-                className="text-[min(6vw,4rem)] font-sans font-semibold text-white/90 leading-tight tracking-tight drop-shadow"
+                className="text-[min(6vw,4rem)] font-serif font-semibold text-white/90 leading-tight tracking-tight drop-shadow"
                 style={{ willChange: "transform, opacity" }}
               >
                 {word}
@@ -136,7 +136,7 @@ export default function HeroSection() {
                 variants={wordVariants}
                 initial="hidden"
                 animate="visible"
-                className="text-[min(6vw,4rem)] font-sans font-semibold text-primary/90 leading-tight tracking-tight drop-shadow"
+                className="text-[min(6vw,4rem)] font-serif font-semibold text-primary/90 leading-tight tracking-tight drop-shadow"
                 style={{ willChange: "transform, opacity" }}
               >
                 {word}
